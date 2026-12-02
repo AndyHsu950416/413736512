@@ -1,0 +1,8 @@
+name = "remote-teaching-ai-assistant"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://andyhsu950416.github.io"
+OPENAI_MODEL = "gpt-6-luna"
