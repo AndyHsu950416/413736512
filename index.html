@@ -549,7 +549,7 @@ input,textarea,select{max-width:100%;min-width:0}
 <div class="entry-actions"><button id="tree-entry-login" type="submit">登入網站</button><button id="tree-entry-register" class="entry-secondary" type="button">切換註冊</button></div>
 </form><button id="tree-entry-magic" class="entry-link" type="button">使用 Email 登入連結</button>
 <div id="tree-entry-state" class="entry-state" role="status">正在檢查登入狀態…</div>
-<div class="entry-note">第一次註冊可能需要先到信箱完成驗證。本站會將你的探索紀錄與帳號連結，不會公開私人答題資料。若註冊一直失敗，請管理員確認 Supabase 寄件信箱使用 Resend 已驗證的自有網域，不能使用一般 Gmail 地址寄送驗證信。</div></div></div>
+<div class="entry-note">第一次註冊可能需要先到信箱完成驗證。本站會將你的探索紀錄與帳號連結，不會公開私人答題資料。若驗證信未送達，請先檢查垃圾郵件匣；持續失敗時請管理員查看 Supabase 的 Authentication Logs 與 SMTP 設定。</div></div></div>
 </section>
 <a class="skip-link" href="#explore">跳到探索地圖</a><header class="container topbar"><a class="brand" href="#home"><span class="brand-mark">🌳</span><span>淡江老樹探險家<small>TKU TREE EXPLORER</small></span></a><nav class="nav" id="nav"><a href="#home">🏠 首頁</a><a href="#identify">📷 AI 辨樹</a><a href="#missions">🎯 探險任務</a><a href="#quiz">🧩 生態挑戰</a><a href="#badges">🏅 我的徽章</a><a href="#record">📋 調查紀錄</a><a href="#lobby">🌳 觀察大廳</a></nav><a href="#lobby" class="cloud-account-chip" id="cloud-account-chip" title="前往帳號／觀察大廳">👤 登入帳號</a><button aria-label="開啟選單" class="mobile-menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></header>
 <main class="container" id="top">
@@ -1787,9 +1787,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       registerCooldownUntil=Date.now()+5*60*1000;
       return '註冊驗證信暫時無法寄出：網站的寄信額度已達上限。請不要連續重試，稍後再註冊；網站管理員須在 Supabase 設定自訂 SMTP 寄信服務，才能支援多人使用。';
     }
-    if(message.includes('domain is not verified')||message.includes('domain not verified')||message.includes('sender domain')||message.includes('550 '))return '驗證信暫時無法寄出：網站管理員在 SMTP 設定中使用了未經驗證的寄件網域（目前為 gmail.com）。請在 Resend 驗證自有網域，再將 Supabase 的 Sender Email 改為該網域的寄件信箱。註冊者可以使用 Gmail 收信，問題只在網站的寄件地址。';
+    if(message.includes('domain is not verified')||message.includes('domain not verified')||message.includes('sender domain')||message.includes('550 '))return '驗證信寄送失敗：寄件網域未完成驗證。請管理員檢查 Supabase SMTP 的 Sender Email 是否使用已在 Resend 驗證的網域。註冊者可以繼續使用 Gmail 收信。';
     if(message.includes('invalid username')||message.includes('smtp authentication')||message.includes('535 '))return '驗證信寄送失敗：SMTP 登入帳號或密碼錯誤。若使用 Resend，Username 應填 resend，Password 應填 Resend API Key。';
-    if(code==='unexpected_failure'&&status===500||message.includes('error sending confirmation email'))return '網站寄信服務發生錯誤，暫時無法完成新帳號註冊。最新伺服器紀錄指出寄件信箱的 gmail.com 網域尚未通過 Resend 驗證。請管理員修改 Supabase SMTP 的 Sender Email。';
+    if((code==='unexpected_failure'&&status===500)||message.includes('error sending confirmation email'))return '驗證信寄送失敗：寄信服務回傳伺服器錯誤。請管理員檢查 Supabase Authentication Logs 中本次註冊的錯誤詳細內容，確認寄件網域、SMTP 憑證及寄信額度。';
     if(code==='over_request_rate_limit'||status===429||message.includes('rate limit'))return '操作過於頻繁，伺服器暫時限制請求。請稍後再試，不要連續點擊。';
     if(code==='email_address_invalid'||message.includes('invalid email'))return '電子郵件格式不正確，請檢查後重新輸入。';
     if(code==='email_address_not_authorized'||message.includes('email address not authorized'))return '目前寄信服務只允許已授權的測試信箱。請聯絡網站管理員設定正式 SMTP 寄信服務。';
