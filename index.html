@@ -1569,7 +1569,7 @@ let cloudUserLoaded=null, cloudSaveTimer=0, cloudApplying=false, cloudCanSave=tr
 const cloudOwnerKey='tku_tree_cloud_owner_v1';
 const cloudKeys=['tku_tree_stations_v1','tku_tree_quiz_v1','tku_illustrated_custom_pins_v1'];
 function readCloudPayload(){let vals=[];for(const k of cloudKeys){try{vals.push(JSON.parse(localStorage.getItem(k)||'null'))}catch{vals.push(null)}};
- return {user_id:user.id,nickname:($('lobby-nickname').value.trim()||'探險家').slice(0,24),stations:vals[0],done:Array.isArray(vals[1])?vals[1]:[],pins:Array.isArray(vals[2])?vals[2]:[],updated_at:new Date().toISOString()}}
+ return {user_id:user.id,nickname:($('lobby-nickname').value.trim()||'探險家').slice(0,24),stations:(Array.isArray(vals[0])?vals[0]:(typeof stations!=='undefined'&&Array.isArray(stations)?stations:[])),done:Array.isArray(vals[1])?vals[1]:[],pins:Array.isArray(vals[2])?vals[2]:[],updated_at:new Date().toISOString()}}
 async function saveCloudProgress(showStatus=false){if(!user||!client||cloudApplying||!cloudCanSave)return false;
  try{const {error}=await client.from('tree_explorer_progress').upsert(readCloudPayload(),{onConflict:'user_id'});if(error)throw error;if(showStatus)$('lobby-auth-status').textContent='✅ 你的探索紀錄已同步至 Supabase。';return true;}
  catch(e){$('lobby-auth-status').textContent='⚠️ 探索紀錄同步失敗：'+safeMessage(e);return false}
