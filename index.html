@@ -534,12 +534,14 @@ input,textarea,select{max-width:100%;min-width:0}
 #tree-auth-gate .entry-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:390px){#tree-auth-gate .entry-actions{grid-template-columns:1fr}}
 </style>
-</head>
+<style id="tku-google-guest-v2">#tree-auth-gate .entry-choice-actions{display:grid;gap:12px;margin:19px 0}#tree-auth-gate .entry-choice-actions button{width:100%;min-height:51px}#tree-auth-gate .entry-google-button{background:white!important;color:#234731!important;border:1px solid #b8cabb!important}#tree-auth-gate .entry-or{text-align:center;font-size:12px;color:#667b6c}#tree-auth-gate #tree-entry-form,#tree-auth-gate #tree-entry-magic{display:none!important}</style></head>
 <body data-current-page="home">
 <section id="tree-auth-gate" aria-label="網站登入與註冊" aria-live="polite">
 <div class="entry-wrap">
 <div class="entry-intro"><div><div class="entry-stamp">TKU TREE EXPLORER</div><div class="entry-graphic" aria-hidden="true">🌳</div><h1>淡江老樹探險家</h1><p>登入後，探索校園綠地、拍照辨識樹木、完成挑戰，並與其他探險家分享自然觀察。</p></div><p>🌿 每一棵樹，都是校園裡值得記錄的故事。</p></div>
-<div class="entry-form"><h2 id="tree-entry-title">歡迎開始探索</h2><p id="tree-entry-description">請先登入或註冊帳號，才能進入網站並保存個人進度。</p>
+<div class="entry-form"><h2 id="tree-entry-title">歡迎來到淡江老樹探險家</h2><p id="tree-entry-description">使用 Google 帳號登入，或直接以訪客身分開始探索。</p>
+<div id="tku-entry-options" class="entry-choice-actions"><button id="tku-google-signin" type="button" class="entry-google-button">🌐 使用 Google 帳號登入</button><div class="entry-or">或</div><button id="tku-guest-entry" type="button" class="entry-secondary">🌱 以訪客身分探索</button></div>
+<div class="entry-note">訪客可瀏覽校園地圖、AI 辨樹、生態挑戰及公開觀察大廳；探索進度保存在目前瀏覽器。使用 Google 登入後可同步進度與發布觀察貼文。Google 登入需先由管理員完成 OAuth 設定。</div>
 <form id="tree-entry-form">
 <div class="entry-mode-tabs" role="group" aria-label="登入或註冊"><button class="entry-mode-tab active" id="tree-entry-mode-login" type="button" aria-pressed="true">登入</button><button class="entry-mode-tab" id="tree-entry-mode-register" type="button" aria-pressed="false">註冊新帳號</button></div>
 <label for="tree-entry-email">電子郵件</label><input id="tree-entry-email" type="email" autocomplete="email" placeholder="name@example.com" required>
@@ -551,7 +553,7 @@ input,textarea,select{max-width:100%;min-width:0}
 <div id="tree-entry-state" class="entry-state" role="status">正在檢查登入狀態…</div>
 <div class="entry-note">第一次註冊可能需要先到信箱完成驗證。本站會將你的探索紀錄與帳號連結，不會公開私人答題資料。若驗證信未送達，請先檢查垃圾郵件匣；持續失敗時請管理員查看 Supabase 的 Authentication Logs 與 SMTP 設定。</div></div></div>
 </section>
-<a class="skip-link" href="#explore">跳到探索地圖</a><header class="container topbar"><a class="brand" href="#home"><span class="brand-mark">🌳</span><span>淡江老樹探險家<small>TKU TREE EXPLORER</small></span></a><nav class="nav" id="nav"><a href="#home">🏠 首頁</a><a href="#identify">📷 AI 辨樹</a><a href="#missions">🎯 探險任務</a><a href="#quiz">🧩 生態挑戰</a><a href="#badges">🏅 我的徽章</a><a href="#record">📋 調查紀錄</a><a href="#lobby">🌳 觀察大廳</a></nav><a href="#lobby" class="cloud-account-chip" id="cloud-account-chip" title="前往帳號／觀察大廳">👤 登入帳號</a><button aria-label="開啟選單" class="mobile-menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></header>
+<a class="skip-link" href="#explore">跳到探索地圖</a><header class="container topbar"><a class="brand" href="#home"><span class="brand-mark">🌳</span><span>淡江老樹探險家<small>TKU TREE EXPLORER</small></span></a><nav class="nav" id="nav"><a href="#home">🏠 首頁</a><a href="#identify">📷 AI 辨樹</a><a href="#missions">🎯 探險任務</a><a href="#quiz">🧩 生態挑戰</a><a href="#badges">🏅 我的徽章</a><a href="#record">📋 調查紀錄</a><a href="#lobby">🌳 觀察大廳</a></nav><a href="#lobby" class="cloud-account-chip" id="cloud-account-chip" title="前往帳號／觀察大廳">👤 Google 登入</a><button aria-label="開啟選單" class="mobile-menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></header>
 <main class="container" id="top">
 <section aria-label="新手探索引導" class="first-visit" id="first-visit">
 <div><span class="first-visit-kicker">🌿 第一次來探險？</span><h2>從地圖開始，三步探索校園老樹</h2><p>先找到校園建築，再拍下樹木特徵，最後完成生態挑戰。現有樹木站點為<strong>示範資料</strong>，請勿視為已驗證的樹種或實測位置。</p></div>
@@ -826,7 +828,7 @@ $('detail-share').addEventListener('click',async()=>{const url=new URL(location.
 $('edit-select').addEventListener('change',fillForm);$('qr-select').addEventListener('change',renderQr);$('save-data').addEventListener('click',saveForm);$('export-data').addEventListener('click',exportCSV);
 $('reset-data').addEventListener('click',()=>{if(!confirm('確定清除本機對站點的修改，回到示範資料？'))return;stations=DEFAULT_STATIONS.map(x=>({...x}));localStorage.setItem(STORE_KEY,JSON.stringify(stations));window.TKU_CLOUD?.saveProgress?.();fillSelects();fillForm();chooseStation(1);renderMarkers();renderQr();toast('已還原示範資料')});
 $('copy-url').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(qrLink());toast('已複製 QR 專屬連結')}catch{prompt('複製此連結',qrLink())}});
-$('print-qr').addEventListener('click',()=>{if(location.protocol==='file:'){toast('請先將網站部署至 HTTPS 再製作立牌');return}const s=stations.find(x=>String(x.id)===$('qr-select').value),im=$('qr-preview').querySelector('img,canvas');if(!im){toast('請確認 QR 圖片已載入');return}const data=im.tagName==='CANVAS'?im.toDataURL('image/png'):im.src;const w=window.open('','_blank');if(!w){toast('瀏覽器阻擋列印視窗');return}w.document.write(`<html><head><meta charset="utf-8"><title>校園探險 QR 立牌</title><style>body{font-family:sans-serif;text-align:center;padding:55px;color:#193e2c}article{border:8px solid #2c7446;border-radius:25px;padding:40px;max-width:450px;margin:auto}img{width:230px;height:230px}h1{font-size:30px}p{line-height:2}</style></head><body><article><h1>🌳 淡江老樹探險站</h1><h2>${esc(s.name)}</h2><img src="${data}"><p>掃描 QR Code，開始探索這棵樹！<br>淡江老樹 × 生態解謎</p></article></body></html>`);w.document.close();setTimeout(()=>w.print(),350)});
+$('print-qr').addEventListener('click',()=>{if(location.protocol==='file:'){toast('請先將網站部署至 HTTPS 再製作立牌');return}const s=stations.find(x=>String(x.id)===$('qr-select').value),im=$('qr-preview').querySelector('img,canvas');if(!im){toast('請確認 QR 圖片已載入');return}const data=im.tagName==='CANVAS'?im.toDataURL('image/png'):im.src;const w=window.open('','_blank');if(!w){toast('瀏覽器阻擋列印視窗');return}w.document.write(`<html><head><meta charset="utf-8"><title>校園探險 QR 立牌</title><style>body{font-family:sans-serif;text-align:center;padding:55px;color:#193e2c}article{border:8px solid #2c7446;border-radius:25px;padding:40px;max-width:450px;margin:auto}img{width:230px;height:230px}h1{font-size:30px}p{line-height:2}</style></head><body><article><h1>🌳 淡江老樹探險站</h1><h2>${esc(s.name)}</h2><img src="${data}"><p>掃描 QR Code，開始探索這棵樹！<br>淡江老樹 × 生態解謎</p></article><script id="tku-google-guest-nav">(()=>{const init=()=>{const el=document.getElementById('cloud-account-chip');el?.addEventListener('click',event=>{if(window.TKU_AUTH?.isGuest?.()){event.preventDefault();window.TKU_AUTH.openLogin()}})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();</script></body></html>`);w.document.close();setTimeout(()=>w.print(),350)});
 function start(){const match=location.hash.match(/^#tree-(\d+)$/);if(match&&stations.some(x=>x.id===Number(match[1])))currentId=Number(match[1]);renderStations();fillSelects();$('edit-select').value=String(currentId);$('qr-select').value=String(currentId);fillForm();renderQuiz();renderProgress();renderQr();window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#tree-(\d+)$/);if(m&&stations.some(s=>s.id===Number(m[1]))){currentId=Number(m[1]);renderStations()}})}start();
 </script>
 <template id="direct-campus-template"><style>
@@ -1656,13 +1658,13 @@ function demoWrite(){try{localStorage.setItem(localKey,JSON.stringify(posts))}ca
 function authUI(){
  const el=$('lobby-auth-status');
  if(!configured){el.textContent='尚未設定共用資料庫，僅可本機示範。';$('lobby-auth-form').style.display='none';$('lobby-logout').style.display='none';return;}
- const who=user?.email||'';
- el.textContent=user?`✅ 已登入：${who}。你可以發文並同步個人探索紀錄。`:'尚未登入。歡迎先瀏覽公開貼文；發文和保存進度請登入或註冊。';
- $('lobby-auth-form').style.display=user?'none':'grid';
+ const who=user?.email||user?.user_metadata?.full_name||'Google 會員';
+ el.textContent=user?`✅ 已登入：${who}。你可以發文並同步個人探索紀錄。`:'🌱 訪客模式：可瀏覽公開觀察，進度暫存在本機。發文及雲端同步需使用 Google 登入。';
+ $('lobby-auth-form').style.display='none';
  $('lobby-logout').style.display=user?'':'none';
  $('cloud-save-now').style.display=user?'':'none';
- $('cloud-account-chip').textContent=user?'✅ 已登入':'👤 登入帳號';
- $('cloud-account-chip').title=user?who:'登入或註冊';
+ $('cloud-account-chip').textContent=user?'✅ Google 會員':'🌱 訪客・Google 登入';
+ $('cloud-account-chip').title=user?who:'點擊前往 Google 登入';
 }
 function render(){const list=posts.filter(p=>[p.nickname,p.species,p.location,p.description].join(' ').toLowerCase().includes(filter));$('lobby-post-count').textContent=String(posts.length);$('lobby-tree-count').textContent=String(new Set(posts.map(p=>p.species).filter(v=>v&&v!=='未知樹種')).size);feed.innerHTML='';if(!list.length){feed.innerHTML='<div class="lobby-empty">🍃 目前沒有符合條件的觀察紀錄。<br>試著分享第一棵校園樹木！</div>';return;}
 for(const p of list){const card=document.createElement('article');card.className='lobby-post';let src='';if(configured && p.image_path && client){src=client.storage.from('tree-observations').getPublicUrl(p.image_path).data.publicUrl;}else if(p.demo_image){src=p.demo_image;}
@@ -1720,7 +1722,7 @@ async function loadCloudProgress(){if(!user||cloudUserLoaded===user.id)return;cl
   }
   localStorage.setItem(cloudOwnerKey,user.id);
   const {data,error}=await client.from('tree_explorer_progress').select('stations,done,pins,nickname,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;
-  if(!data){const preferred=(user.user_metadata?.username||'').trim();if(preferred&&$('lobby-nickname'))$('lobby-nickname').value=preferred;await saveCloudProgress(false);return;}
+  if(!data){const preferred=(user.user_metadata?.username||user.user_metadata?.full_name||user.user_metadata?.name||'').trim();if(preferred&&$('lobby-nickname'))$('lobby-nickname').value=preferred;await saveCloudProgress(false);return;}
   $('lobby-nickname').value= data.nickname||$('lobby-nickname').value;
   const localHasProgress=(JSON.parse(localStorage.getItem(cloudKeys[1])||'[]')||[]).length>0;
   if(localHasProgress&&!confirm('找到你先前的雲端探索進度，是否載入雲端紀錄？這將取代目前裝置上的站點與答題紀錄。')){
@@ -1742,7 +1744,7 @@ async function loadCloudProgress(){if(!user||cloudUserLoaded===user.id)return;cl
   $('lobby-auth-status').textContent='✅ 已載入你的雲端探索紀錄。';
  }catch(e){cloudApplying=false;$('lobby-auth-status').textContent='⚠️ 載入個人紀錄失敗：'+safeMessage(e)}
 }
-async function init(){if(configured){try{if(!window.supabase?.createClient)throw Error('無法載入共用大廳程式庫，請確認網路連線');client=window.supabase.createClient(config.url,config.publishableKey);const {data}=await client.auth.getUser();user=data?.user||null;client.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user){const name=(user.user_metadata?.username||'').trim();if(name&&$('lobby-nickname')&&!$('lobby-nickname').value.trim())$('lobby-nickname').value=name;}authUI();if(user)setTimeout(()=>loadCloudProgress(),0);});if(user)await loadCloudProgress();mode.textContent='🟢 共用大廳模式：所有已發布的樹木觀察會顯示給其他使用者，發文與留言須登入。'}catch(err){mode.textContent='⚠️ 共用大廳連線初始化失敗：'+safeMessage(err)}}else{mode.textContent='🟡 體驗模式：可以試用拍照、發布、搜尋、留言，但紀錄僅存在目前瀏覽器。要開放全校交流，需依附錄設定共用資料庫。';}authUI();await refresh()}
+async function init(){if(configured){try{if(!window.supabase?.createClient)throw Error('無法載入共用大廳程式庫，請確認網路連線');client=window.supabase.createClient(config.url,config.publishableKey);const {data}=await client.auth.getUser();user=data?.user&&!data.user.is_anonymous?data.user:null;client.auth.onAuthStateChange((_event,session)=>{user=session?.user&&!session.user.is_anonymous?session.user:null;if(user){const name=(user.user_metadata?.username||user.user_metadata?.full_name||user.user_metadata?.name||'').trim();if(name&&$('lobby-nickname')&&!$('lobby-nickname').value.trim())$('lobby-nickname').value=name;}authUI();if(user)setTimeout(()=>loadCloudProgress(),0);});if(user)await loadCloudProgress();mode.textContent='🟢 共用大廳模式：所有已發布的樹木觀察會顯示給其他使用者，發文與留言須登入。'}catch(err){mode.textContent='⚠️ 共用大廳連線初始化失敗：'+safeMessage(err)}}else{mode.textContent='🟡 體驗模式：可以試用拍照、發布、搜尋、留言，但紀錄僅存在目前瀏覽器。要開放全校交流，需依附錄設定共用資料庫。';}authUI();await refresh()}
 // Refresh the shared feed while the lobby is open; no additional server required.
 setInterval(()=>{if(configured && document.visibilityState==='visible' && location.hash==='#lobby' && !loading)refresh()},45000);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
@@ -1812,9 +1814,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     return {email,password};
   }
   function showLoggedIn(user){
-    document.documentElement.classList.toggle('tree-auth-ok',Boolean(user));
+    const guestActive=window.TKU_AUTH?.isGuest?.()===true;
+    document.documentElement.classList.toggle('tree-auth-ok',Boolean(user)||guestActive);
     if(user){report('登入成功，歡迎回來！');}
-    else report('請先登入才能使用網站。');
+    else if(guestActive)report('🌱 訪客模式：探索進度保存在目前裝置。');
+    else report('請選擇 Google 帳號登入或訪客模式。');
   }
   async function action(run){
     busy(true);
@@ -1875,6 +1879,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(!r.error)report('登入連結已寄出。請查看電子郵件。');
     return r;
   }));
+  const guestKey='tku_tree_guest_session_v2';
+  function guestMode(){try{return sessionStorage.getItem(guestKey)==='1'}catch{return false}}
+  window.TKU_AUTH={
+    isGuest:guestMode,
+    openLogin:()=>{try{sessionStorage.removeItem(guestKey)}catch{}document.documentElement.classList.remove('tree-auth-ok');report('請選擇 Google 帳號登入或訪客模式。');},
+  };
+  $('tku-guest-entry').addEventListener('click',()=>{
+    try{sessionStorage.setItem(guestKey,'1')}catch{}
+    document.documentElement.classList.add('tree-auth-ok');
+    report('🌱 訪客探索已啟動，紀錄會保存在目前瀏覽器。');
+    window.dispatchEvent(new Event('tku-guest-mode-change'));
+  });
+  $('tku-google-signin').addEventListener('click',async()=>{
+    const b=$('tku-google-signin');b.disabled=true;report('正在前往 Google 登入…');
+    try{
+      if(!client)throw Error('Supabase 未連線');
+      const redirectTo=location.origin+location.pathname+location.search+(location.hash||'#home');
+      const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo}});
+      if(error)throw error;
+    }catch(e){
+      report(/provider|disabled|not enabled/i.test(String(e?.message||''))?'網站尚未啟用 Google 登入，管理員需在 Supabase 設定 Google OAuth。現在仍可使用訪客模式。':'Google 登入目前無法啟動，請先使用訪客模式。',true);
+      b.disabled=false;
+    }
+  });
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
