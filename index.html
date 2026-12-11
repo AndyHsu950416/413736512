@@ -524,15 +524,29 @@ input,textarea,select{max-width:100%;min-width:0}
   html{scroll-behavior:auto}
 }
 </style>
+<style id="tku-registration-form-style">
+#tree-auth-gate .entry-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e9f3eb;padding:5px;border-radius:13px;margin:0 0 18px}
+#tree-auth-gate button.entry-mode-tab{background:transparent!important;border:0!important;color:#325b40!important;border-radius:10px;padding:10px;min-height:43px}
+#tree-auth-gate button.entry-mode-tab.active{background:#fff!important;color:#16432c!important;box-shadow:0 2px 10px #123b2514}
+#tree-auth-gate [hidden]{display:none!important}
+#tree-auth-gate .entry-input-help{display:block;font-size:12px;color:#687c6d;line-height:1.6;margin-top:5px}
+#tree-auth-gate #tree-entry-login{width:100%}
+#tree-auth-gate .entry-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:390px){#tree-auth-gate .entry-actions{grid-template-columns:1fr}}
+</style>
 </head>
 <body data-current-page="home">
 <section id="tree-auth-gate" aria-label="網站登入與註冊" aria-live="polite">
 <div class="entry-wrap">
 <div class="entry-intro"><div><div class="entry-stamp">TKU TREE EXPLORER</div><div class="entry-graphic" aria-hidden="true">🌳</div><h1>淡江老樹探險家</h1><p>登入後，探索校園綠地、拍照辨識樹木、完成挑戰，並與其他探險家分享自然觀察。</p></div><p>🌿 每一棵樹，都是校園裡值得記錄的故事。</p></div>
-<div class="entry-form"><h2>歡迎開始探索</h2><p>請先登入或註冊帳號，才能進入網站並保存個人進度。</p>
-<form id="tree-entry-form"><label for="tree-entry-email">電子郵件</label><input id="tree-entry-email" type="email" autocomplete="email" placeholder="name@example.com" required>
+<div class="entry-form"><h2 id="tree-entry-title">歡迎開始探索</h2><p id="tree-entry-description">請先登入或註冊帳號，才能進入網站並保存個人進度。</p>
+<form id="tree-entry-form">
+<div class="entry-mode-tabs" role="group" aria-label="登入或註冊"><button class="entry-mode-tab active" id="tree-entry-mode-login" type="button" aria-pressed="true">登入</button><button class="entry-mode-tab" id="tree-entry-mode-register" type="button" aria-pressed="false">註冊新帳號</button></div>
+<label for="tree-entry-email">電子郵件</label><input id="tree-entry-email" type="email" autocomplete="email" placeholder="name@example.com" required>
+<div id="tree-entry-username-field" hidden><label for="tree-entry-username">使用者名稱</label><input id="tree-entry-username" type="text" autocomplete="nickname" maxlength="24" minlength="2" placeholder="例如：綠色探險家" disabled><small class="entry-input-help">2–24 個字元，將作為觀察大廳的公開顯示名稱。</small></div>
 <label for="tree-entry-password">密碼（至少 8 個字元）</label><input id="tree-entry-password" type="password" autocomplete="current-password" minlength="8" placeholder="請輸入密碼" required>
-<div class="entry-actions"><button id="tree-entry-login" type="submit">登入網站</button><button id="tree-entry-register" class="entry-secondary" type="button">註冊新帳號</button></div>
+<div id="tree-entry-confirm-field" hidden><label for="tree-entry-confirm">再次輸入密碼</label><input id="tree-entry-confirm" type="password" autocomplete="new-password" minlength="8" placeholder="確認密碼" disabled></div>
+<div class="entry-actions"><button id="tree-entry-login" type="submit">登入網站</button><button id="tree-entry-register" class="entry-secondary" type="button">切換註冊</button></div>
 </form><button id="tree-entry-magic" class="entry-link" type="button">使用 Email 登入連結</button>
 <div id="tree-entry-state" class="entry-state" role="status">正在檢查登入狀態…</div>
 <div class="entry-note">第一次註冊可能需要先到信箱完成驗證。本站會將你的探索紀錄與帳號連結，不會公開私人答題資料。</div></div></div>
@@ -1706,7 +1720,7 @@ async function loadCloudProgress(){if(!user||cloudUserLoaded===user.id)return;cl
   }
   localStorage.setItem(cloudOwnerKey,user.id);
   const {data,error}=await client.from('tree_explorer_progress').select('stations,done,pins,nickname,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;
-  if(!data){await saveCloudProgress(false);return;}
+  if(!data){const preferred=(user.user_metadata?.username||'').trim();if(preferred&&$('lobby-nickname'))$('lobby-nickname').value=preferred;await saveCloudProgress(false);return;}
   $('lobby-nickname').value= data.nickname||$('lobby-nickname').value;
   const localHasProgress=(JSON.parse(localStorage.getItem(cloudKeys[1])||'[]')||[]).length>0;
   if(localHasProgress&&!confirm('找到你先前的雲端探索進度，是否載入雲端紀錄？這將取代目前裝置上的站點與答題紀錄。')){
@@ -1728,7 +1742,7 @@ async function loadCloudProgress(){if(!user||cloudUserLoaded===user.id)return;cl
   $('lobby-auth-status').textContent='✅ 已載入你的雲端探索紀錄。';
  }catch(e){cloudApplying=false;$('lobby-auth-status').textContent='⚠️ 載入個人紀錄失敗：'+safeMessage(e)}
 }
-async function init(){if(configured){try{if(!window.supabase?.createClient)throw Error('無法載入共用大廳程式庫，請確認網路連線');client=window.supabase.createClient(config.url,config.publishableKey);const {data}=await client.auth.getUser();user=data?.user||null;client.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;authUI();if(user)setTimeout(()=>loadCloudProgress(),0);});if(user)await loadCloudProgress();mode.textContent='🟢 共用大廳模式：所有已發布的樹木觀察會顯示給其他使用者，發文與留言須登入。'}catch(err){mode.textContent='⚠️ 共用大廳連線初始化失敗：'+safeMessage(err)}}else{mode.textContent='🟡 體驗模式：可以試用拍照、發布、搜尋、留言，但紀錄僅存在目前瀏覽器。要開放全校交流，需依附錄設定共用資料庫。';}authUI();await refresh()}
+async function init(){if(configured){try{if(!window.supabase?.createClient)throw Error('無法載入共用大廳程式庫，請確認網路連線');client=window.supabase.createClient(config.url,config.publishableKey);const {data}=await client.auth.getUser();user=data?.user||null;client.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user){const name=(user.user_metadata?.username||'').trim();if(name&&$('lobby-nickname')&&!$('lobby-nickname').value.trim())$('lobby-nickname').value=name;}authUI();if(user)setTimeout(()=>loadCloudProgress(),0);});if(user)await loadCloudProgress();mode.textContent='🟢 共用大廳模式：所有已發布的樹木觀察會顯示給其他使用者，發文與留言須登入。'}catch(err){mode.textContent='⚠️ 共用大廳連線初始化失敗：'+safeMessage(err)}}else{mode.textContent='🟡 體驗模式：可以試用拍照、發布、搜尋、留言，但紀錄僅存在目前瀏覽器。要開放全校交流，需依附錄設定共用資料庫。';}authUI();await refresh()}
 // Refresh the shared feed while the lobby is open; no additional server required.
 setInterval(()=>{if(configured && document.visibilityState==='visible' && location.hash==='#lobby' && !loading)refresh()},45000);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
@@ -1740,6 +1754,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const $=id=>document.getElementById(id);
   const state=$('tree-entry-state');
   const buttons=[$('tree-entry-login'),$('tree-entry-register'),$('tree-entry-magic')];
+  let registrationMode=false;
+  const usernameField=$('tree-entry-username-field'),usernameInput=$('tree-entry-username');
+  const confirmField=$('tree-entry-confirm-field'),confirmInput=$('tree-entry-confirm');
+  function setMode(register){
+    registrationMode=Boolean(register);
+    usernameField.hidden=!registrationMode;usernameInput.disabled=!registrationMode;usernameInput.required=registrationMode;
+    confirmField.hidden=!registrationMode;confirmInput.disabled=!registrationMode;confirmInput.required=registrationMode;
+    $('tree-entry-title').textContent=registrationMode?'建立探險家帳號':'歡迎開始探索';
+    $('tree-entry-description').textContent=registrationMode?'填寫電子郵件、使用者名稱及密碼，開始紀錄你的校園樹木探索。':'登入後即可繼續探索並讀取個人紀錄。';
+    $('tree-entry-password').autocomplete=registrationMode?'new-password':'current-password';
+    $('tree-entry-login').textContent=registrationMode?'建立帳號':'登入網站';
+    $('tree-entry-register').textContent=registrationMode?'返回登入':'切換註冊';
+    $('tree-entry-mode-login').classList.toggle('active',!registrationMode);
+    $('tree-entry-mode-register').classList.toggle('active',registrationMode);
+    $('tree-entry-mode-login').setAttribute('aria-pressed',String(!registrationMode));
+    $('tree-entry-mode-register').setAttribute('aria-pressed',String(registrationMode));
+    $('tree-entry-magic').hidden=registrationMode;
+    report(registrationMode?'請填妥三項資料。建立帳號後可能需要完成 Email 驗證。':'請輸入電子郵件和密碼登入。');
+  }
+  $('tree-entry-mode-login').addEventListener('click',()=>setMode(false));
+  $('tree-entry-mode-register').addEventListener('click',()=>setMode(true));
   const config=window.TKU_LOBBY_CONFIG||{};
   let client;
   function report(message,error=false){state.textContent=(error?'⚠️ ':'')+message;state.style.color=error?'#a4382e':'#27583b';}
@@ -1779,18 +1814,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   $('tree-entry-form').addEventListener('submit',e=>{
     e.preventDefault();
-    action(async()=>{const c=credentials(true);const r=await client.auth.signInWithPassword(c);if(!r.error && r.data?.user)showLoggedIn(r.data.user);return r});
+    action(async()=>{
+      const c=credentials(true);
+      if(!registrationMode){
+        const r=await client.auth.signInWithPassword(c);
+        if(!r.error&&r.data?.user)showLoggedIn(r.data.user);
+        return r;
+      }
+      const username=usernameInput.value.trim().replace(/\\s+/g,' ');
+      if(username.length<2||username.length>24)throw Error('使用者名稱需為 2–24 個字元。');
+      if(confirmInput.value!==c.password)throw Error('兩次輸入的密碼不一致。');
+      const redirect=location.protocol==='file:'?undefined:location.origin+location.pathname+'#home';
+      const r=await client.auth.signUp({
+        email:c.email,password:c.password,
+        options:{...(redirect?{emailRedirectTo:redirect}:{}),data:{username}}
+      });
+      if(!r.error){
+        if(r.data?.session?.user)showLoggedIn(r.data.user);
+        else report('註冊申請已送出！請到電子郵件完成驗證，再回網站登入。');
+      }
+      return r;
+    });
   });
-  $('tree-entry-register').addEventListener('click',()=>action(async()=>{
-    const c=credentials(true);
-    const redirect=location.protocol==='file:'?undefined:location.origin+location.pathname+'#home';
-    const r=await client.auth.signUp({email:c.email,password:c.password,options:redirect?{emailRedirectTo:redirect}:{}});
-    if(!r.error){
-      if(r.data?.session?.user)showLoggedIn(r.data.user);
-      else report('註冊申請已送出。若信箱收到驗證信，請完成驗證後再登入。');
-    }
-    return r;
-  }));
+  $('tree-entry-register').addEventListener('click',()=>setMode(!registrationMode));
   $('tree-entry-magic').addEventListener('click',()=>action(async()=>{
     const {email}=credentials(false);
     const redirect=location.protocol==='file:'?undefined:location.origin+location.pathname+'#home';
