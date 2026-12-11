@@ -1821,7 +1821,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         if(!r.error&&r.data?.user)showLoggedIn(r.data.user);
         return r;
       }
-      const username=usernameInput.value.trim().replace(/\\s+/g,' ');
+      const username=usernameInput.value.trim().replace(/\s+/g,' ');
       if(username.length<2||username.length>24)throw Error('使用者名稱需為 2–24 個字元。');
       if(confirmInput.value!==c.password)throw Error('兩次輸入的密碼不一致。');
       const redirect=location.protocol==='file:'?undefined:location.origin+location.pathname+'#home';
