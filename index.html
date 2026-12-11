@@ -1787,6 +1787,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       registerCooldownUntil=Date.now()+5*60*1000;
       return '註冊驗證信暫時無法寄出：網站的寄信額度已達上限。請不要連續重試，稍後再註冊；網站管理員須在 Supabase 設定自訂 SMTP 寄信服務，才能支援多人使用。';
     }
+    if(code==='unexpected_failure'&&status===500 || message.includes('invalid username') || message.includes('smtp authentication') || message.includes('error sending confirmation email'))return '註冊驗證信寄送失敗：網站 SMTP 寄信服務的帳號驗證未通過。請網站管理員到 Supabase → Authentication → SMTP Settings，核對 SMTP Username（Resend 應填 resend）與 SMTP Password（Resend API Key），儲存後再測試。這不是你的網站使用者名稱填錯。';
     if(code==='over_request_rate_limit'||status===429||message.includes('rate limit'))return '操作過於頻繁，伺服器暫時限制請求。請稍後再試，不要連續點擊。';
     if(code==='email_address_invalid'||message.includes('invalid email'))return '電子郵件格式不正確，請檢查後重新輸入。';
     if(code==='email_address_not_authorized'||message.includes('email address not authorized'))return '目前寄信服務只允許已授權的測試信箱。請聯絡網站管理員設定正式 SMTP 寄信服務。';
