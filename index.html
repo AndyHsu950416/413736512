@@ -1895,7 +1895,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const b=$('tku-google-signin');b.disabled=true;report('正在前往 Google 登入…');
     try{
       if(!client)throw Error('Supabase 未連線');
-      const redirectTo=location.origin+location.pathname+location.search+(location.hash||'#home');
+      const redirectTo='https://andyhsu950416.github.io/413736512/';
       const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo}});
       if(error)throw error;
     }catch(e){
